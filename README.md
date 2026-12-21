@@ -2,6 +2,8 @@
 
 Social Media, UGC Creator e direção de conteúdo — Bear House Brazil.
 
-- Sites profissionais para comércios locais
-- Tráfego pago e conteúdo UGC
+## Projetos
+- `bear-house-social/` — site profissional Bear House Social
+- `site-igreja/` — site beneficente Aparecida
+
 - Instagram: @bearhousebrazil
