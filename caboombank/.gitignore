@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.db
+*.sqlite
+.env
+.env.*
+!.env.example
+.bun-cache/
+client/src/assets/**/*.webp
+client/src/assets/**/*.jpg
+client/src/assets/**/*.png
+!client/src/assets/**/*.b64

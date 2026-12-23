@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-display: "Anton", "Archivo", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* The gray/store colors were for the logo's black shield background, not
+   the app (user, 2026-12-22: "Não o fundo do app, que aliás pode deixar
+   preto ou a opção de deixar branco com os botões azul clarinho e preto
+   como estava. Falei do fundo preto da logo"). So the app is back to
+   blackout + acid as it was, with a white appearance option (light-blue
+   and black buttons) picked in Perfil and kept in localStorage; the
+   shield itself now wears the gray. --accent is the button color,
+   --accent-text its readable-as-text twin (light blue can't be text on
+   white), --orange the secondary button (black in the white option). */
+:root {
+  color-scheme: dark;
+  --bg: #0c0c0d;
+  --surface: #17181a;
+  --surface-2: #232428;
+  --text: #f5f4ef;
+  --dim: #a8a59b;
+  --border: #2c2d31;
+  --accent: #d9f527;
+  --accent-text: #d9f527;
+  --accent-tint: #d9f5272e;
+  --accent-glow: #d9f52799;
+  --on-accent: #141505;
+  --orange: #ff5a1f;
+  --on-orange: #2a0e02;
+  --orange-tint: #ff5a1f2e;
+  --error-text: #ffc9bc;
+  --chrome: #0c0c0de8;
+  --halo-a: #d9f52726;
+  --halo-b: #ff5a1f26;
+  --dot: #ffffff1f;
+  --danger: #c93324;
+  --store-green: #17453d;
+  --store-green-2: #1e6656;
+  --store-red: #d93a2b;
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+:root[data-appearance="branco"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f4f6f8;
+  --surface-2: #e7edf3;
+  --text: #0c0c0d;
+  --dim: #4b5563;
+  --border: #dde3ea;
+  --accent: #93d4ff;
+  --accent-text: #0b6cb4;
+  --accent-tint: #93d4ff40;
+  --accent-glow: #93d4ff99;
+  --on-accent: #06283d;
+  --orange: #111114;
+  --on-orange: #ffffff;
+  --orange-tint: #11111414;
+  --error-text: #b42318;
+  --chrome: #ffffffe8;
+  --halo-a: #93d4ff4d;
+  --halo-b: #0c0c0d14;
+  --dot: #0c0c0d14;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+/* faint halftone field, like the card page */
+.halftone::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(560px 380px at 12% -6%, var(--halo-a), transparent 70%),
+    radial-gradient(520px 360px at 96% -4%, var(--halo-b), transparent 70%),
+    radial-gradient(var(--dot) 1px, transparent 1.4px);
+  background-size: auto, auto, 22px 22px;
+  mask-image: linear-gradient(180deg, #000 0%, transparent 55%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 55%);
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mono2 { font-family: var(--font-mono); }
+
+/* ---------- physical card ---------- */
+.bank-card {
+  --c-bg: #dcf72e; --c-bg2: #aecd08; --c-ink: #141505; --c-sub: #454d0e;
+  --c-accent: #ff5a1f; --c-chip1: #f7e08a; --c-chip2: #c9a13b; --c-line: #14150530;
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(128deg, var(--c-bg) 0%, var(--c-bg2) 100%);
+  color: var(--c-ink);
+  box-shadow: inset 0 1px 0 #ffffff55, inset 0 0 0 1px #00000022, 0 24px 48px -18px #000000cc;
+  aspect-ratio: 1.586;
+  container-type: inline-size;
+  width: 100%;
+}
+.bank-card[data-theme="acido"] { --c-bg:#dcf72e; --c-bg2:#aecd08; --c-ink:#141505; --c-sub:#454d0e; --c-accent:#ff5a1f; --c-line:#14150530; }
+.bank-card[data-theme="laranja"] { --c-bg:#ff6a1f; --c-bg2:#e83e0c; --c-ink:#1d0a02; --c-sub:#5c2408; --c-accent:#ffd21f; --c-line:#1d0a0230; }
+.bank-card[data-theme="gelo"] { --c-bg:#f4f2ec; --c-bg2:#d9d5c9; --c-ink:#141416; --c-sub:#6d6a61; --c-accent:#aecd08; --c-line:#14141626; }
+.bank-card[data-theme="blackout"] { --c-bg:#1b1c1f; --c-bg2:#0c0c0d; --c-ink:#f5f4ef; --c-sub:#a8a59b; --c-accent:#ff5a1f; --c-line:#f5f4ef33; --c-chip1:#f7e08a; --c-chip2:#c9a13b; }
+.bank-card[data-theme="ultravioleta"] { --c-bg:#3b1470; --c-bg2:#170736; --c-ink:#f2ecff; --c-sub:#b9a8e8; --c-accent:#d9f527; --c-line:#f2ecff2e; --c-chip1:#e8e8ea; --c-chip2:#8f9096; }
+.bank-card[data-theme="alerta"] { --c-bg:#c40f1d; --c-bg2:#6e0410; --c-ink:#fff1ec; --c-sub:#ffb59d; --c-accent:#ffd21f; --c-line:#fff1ec2e; }
+
+.bank-card .rays {
+  position: absolute; right: -34%; top: -58%; width: 105%; aspect-ratio: 1; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, var(--c-accent) 0deg 7deg, transparent 7deg 16deg);
+  opacity: .9; pointer-events: none;
+  mask-image: radial-gradient(circle, #000 0 58%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, #000 0 58%, transparent 72%);
+}
+.bank-card .bigword {
+  position: absolute; left: -2%; bottom: -7%; pointer-events: none; user-select: none;
+  font-family: var(--font-display); text-transform: uppercase; line-height: .85;
+  font-size: 34cqw; color: transparent; -webkit-text-stroke: 1.5px var(--c-line);
+}
+.bank-card .card-inner {
+  position: relative; z-index: 2; height: 100%;
+  padding: 5.2% 6%;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.bank-card .logo-word { font-family: var(--font-display); font-size: 6.4cqw; letter-spacing: .05em; line-height: .9; text-transform: uppercase; }
+.bank-card .logo-word small { display: block; font-family: var(--font-mono); font-size: 2.5cqw; letter-spacing: .52em; font-weight: 600; }
+.bank-card .kind {
+  font-family: var(--font-mono); font-weight: 600; font-size: 3cqw; letter-spacing: .22em; text-transform: uppercase;
+  border: 1.5px solid currentColor; border-radius: 999px; padding: 1.1cqw 2.8cqw; white-space: nowrap;
+}
+.bank-card .number { font-family: var(--font-mono); font-weight: 600; font-size: 5.4cqw; letter-spacing: .12em; }
+.bank-card .lbl { font-family: var(--font-mono); font-size: 2.2cqw; letter-spacing: .22em; white-space: nowrap; text-transform: uppercase; color: var(--c-sub); }
+.bank-card .holder-name { font-weight: 800; font-size: 3.05cqw; letter-spacing: .05em; text-transform: uppercase; margin-top: .6cqw; max-width: 52cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bank-card .valid-val { font-family: var(--font-mono); font-weight: 600; font-size: 3.8cqw; white-space: nowrap; margin-top: .6cqw; }
+.bank-card .paymark { text-align: right; white-space: nowrap; font-family: var(--font-display); font-size: 4.3cqw; letter-spacing: .04em; line-height: .95; text-transform: lowercase; }
+.bank-card .paymark small { display: block; margin-top: 1cqw; font-family: var(--font-mono); font-size: 2.2cqw; letter-spacing: .34em; text-transform: uppercase; color: var(--c-sub); }
+.bank-card .blocked-veil {
+  position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center;
+  background: #00000088; backdrop-filter: grayscale(.7);
+  font-family: var(--font-display); text-transform: uppercase; letter-spacing: .18em; font-size: 6cqw; color: #fff;
+  transform: rotate(-6deg) scale(1.2);
+}
+
+.card-flip-scene { perspective: 1400px; }
+.card-flip { position: relative; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.7,.25,1); }
+.card-flip.flipped { transform: rotateY(180deg); }
+.card-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.card-face.back { position: absolute; inset: 0; transform: rotateY(180deg); }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise-in .45s cubic-bezier(.2,.7,.3,1) both; }
+
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sheet-in { animation: sheet-in .32s cubic-bezier(.2,.7,.3,1) both; }
+
+/* splash: logo first on every app start, then the app */
+@keyframes splash-in {
+  from { opacity: 0; transform: scale(.84) translateY(14px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.splash-in { animation: splash-in .55s cubic-bezier(.2,.8,.3,1.15) both; }
+@keyframes splash-bar {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+.splash-bar { animation: splash-bar 1.25s cubic-bezier(.3,.7,.4,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-flip, .rise, .sheet-in, .splash-in, .splash-bar { animation: none; transition: none; }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Banking app for CaboomBank with debit and credit cards.",
+  "entry": "client/dist/index.html",
+  "name": "CaboomBank",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "caboombank",
+  "targets": [
+    "mobile",
+    "desktop",
+    "widget"
+  ]
+}
